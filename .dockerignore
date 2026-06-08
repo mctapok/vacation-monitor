@@ -1,0 +1,13 @@
+# Игнорируем лишнее при копировании в контейнер
+.git
+.gitignore
+README.md
+data/
+*.log
+.env
+.env.local
+docker-compose.yml
+Dockerfile
+.dockerignore
+.vscode
+.idea

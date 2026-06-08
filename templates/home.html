@@ -1,5 +1,3 @@
-{{template "base.html" .}}
-
 {{define "content"}}
 <div class="home">
     <h1>Мониторинг отпусков сотрудников</h1>
@@ -8,19 +6,19 @@
         <div class="stat-card">
             <h3>Сотрудники</h3>
             <p class="stat-number">{{.EmployeeCount}}</p>
-            <a href="/employees">Управление</a>
+            <a href="/employees" class="btn">Управление</a>
         </div>
         
         <div class="stat-card">
             <h3>Активные отпуска</h3>
             <p class="stat-number">{{.ActiveVacations}}</p>
-            <a href="/vacations">Просмотр</a>
+            <a href="/vacations" class="btn">Просмотр</a>
         </div>
         
         <div class="stat-card">
             <h3>В этом месяце</h3>
             <p class="stat-number">{{.MonthVacations}}</p>
-            <a href="/calendar">Календарь</a>
+            <a href="/calendar" class="btn">Календарь</a>
         </div>
     </div>
 </div>
