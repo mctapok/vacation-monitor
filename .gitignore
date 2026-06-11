@@ -29,8 +29,6 @@ Icon
 *.swo
 *~
 
-# Go
-go.sum
 
 # Docker
 docker-compose.override.yml
