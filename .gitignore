@@ -1,0 +1,36 @@
+# Бинарный файл
+vacation-monitor
+
+# База данных SQLite
+data/
+*.db
+
+# Временные файлы
+tmp/
+*.log
+
+# Конфиденциальные данные
+.env
+.env.production
+
+# Системные файлы macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Go
+go.sum
+
+# Docker
+docker-compose.override.yml

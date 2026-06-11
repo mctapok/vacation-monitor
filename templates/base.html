@@ -16,7 +16,13 @@
     </nav>
     
     <main class="container">
-        {{block "content" .}}{{end}}
+        {{if eq .Template "home"}}
+            {{template "home-content" .}}
+        {{else if eq .Template "employees"}}
+            {{template "employees-content" .}}
+        {{else}}
+            {{template "home-content" .}}
+        {{end}}
     </main>
 </body>
 </html>

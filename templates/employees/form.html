@@ -1,0 +1,50 @@
+{{define "employee-form"}}
+<div class="modal-overlay" onclick="if(event.target===this) this.remove()">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>{{if .Employee}}Редактировать{{else}}Добавить{{end}} сотрудника</h2>
+            <button class="close-btn" onclick="this.closest('.modal-overlay').remove()">✕</button>
+        </div>
+        
+        <form hx-post="{{if .Employee}}/employees/{{.Employee.ID}}/edit{{else}}/employees{{end}}"
+              hx-target="#employees-table"
+              hx-swap="outerHTML"
+              hx-on::after-request="if(event.detail.successful) this.closest('.modal-overlay').remove()">
+            
+            <div class="form-group">
+                <label for="name">Имя *</label>
+                <input type="text" id="name" name="name" required
+                       value="{{if .Employee}}{{.Employee.Name}}{{end}}">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required
+                       value="{{if .Employee}}{{.Employee.Email}}{{end}}">
+            </div>
+
+            <div class="form-group">
+                <label for="department">Отдел</label>
+                <input type="text" id="department" name="department"
+                       value="{{if .Employee}}{{.Employee.Department}}{{end}}">
+            </div>
+
+            <div class="form-group">
+                <label for="position">Должность</label>
+                <input type="text" id="position" name="position"
+                       value="{{if .Employee}}{{.Employee.Position}}{{end}}">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    {{if .Employee}}Сохранить{{else}}Добавить{{end}}
+                </button>
+                <button type="button" class="btn" 
+                        onclick="this.closest('.modal-overlay').remove()">
+                    Отмена
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{{end}}
